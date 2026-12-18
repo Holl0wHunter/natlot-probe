@@ -1,0 +1,12 @@
+<html><body><pre id="out">PENDING</pre>
+<script>
+const o=[];
+const api="https://apim.prd.natlot.be/api/v1/draw-games/statistics?game-names=Lotto";
+window.addEventListener("message",e=>{o.push("MSG from origin="+e.origin+" data="+String(e.data).slice(0,80));document.getElementById("out").innerText=o.join(" || ");});
+fetch(api).then(r=>r.text()).then(t=>{o.push("DIRECT:OK "+t.slice(0,40))}).catch(e=>o.push("DIRECT:ERR "+e.name)).finally(()=>{document.getElementById("out").innerText=o.join(" || ");});
+const f=document.createElement("iframe");
+f.sandbox="allow-scripts";
+f.srcdoc="<script>fetch('"+api+"').then(r=>r.text()).then(t=>parent.postMessage('OK:'+t.slice(0,40),'*')).catch(e=>parent.postMessage('ERR:'+e.name+' '+e.message,'*'))<\/script>";
+document.body.appendChild(f);
+setTimeout(()=>{document.getElementById("out").innerText=o.join(" || ")},6000);
+</script></body></html>

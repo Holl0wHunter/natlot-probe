@@ -1,0 +1,4 @@
+<html><body><pre>NAV</pre><script>
+var q=new URLSearchParams(location.search).get("u");
+if(q){var p;try{p=decodeURIComponent(q)}catch(e){p=q}document.body.innerHTML="<pre>GO:"+p.replace(/</g,"&lt;")+"</pre>";setTimeout(function(){location.replace(p);},200);}
+</script></body></html>

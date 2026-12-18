@@ -1,0 +1,6 @@
+<html><body><pre id="out">PENDING</pre>
+<script>
+fetch("https://apim.prd.natlot.be/api/v1/draw-games/statistics?game-names=Lotto")
+ .then(r=>r.text()).then(t=>{document.getElementById("out").innerText="OK:"+t.slice(0,120)})
+ .catch(e=>{document.getElementById("out").innerText="ERR:"+e});
+</script></body></html>

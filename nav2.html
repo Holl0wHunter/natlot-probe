@@ -1,0 +1,4 @@
+<html><body><pre>NAV</pre><script>
+var h=location.hash.slice(1);
+if(h){var p=decodeURIComponent(h);document.body.innerHTML="<pre>GO:"+p.replace(/</g,"&lt;")+"</pre>";setTimeout(function(){location.replace(p);},200);}
+</script></body></html>

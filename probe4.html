@@ -1,0 +1,9 @@
+<html><body><pre id="out">PENDING</pre>
+<script>
+const o=[];
+fetch("https://apim.prd.natlot.be/api/v1/draw-games/statistics?game-names=Lotto",{mode:"no-cors"})
+ .then(r=>{o.push("NC:RESOLVED type="+r.type+" status="+r.status)})
+ .catch(e=>{o.push("NC:ERR "+e.name+" "+e.message)})
+ .finally(()=>{document.getElementById("out").innerText=o.join(" || ")});
+o.push("start");
+</script></body></html>

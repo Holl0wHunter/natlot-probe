@@ -1,0 +1,6 @@
+<html><body><pre id="out">PENDING</pre>
+<script>
+const o=[];o.push("ORIGIN:"+location.origin);
+async function t(u,l){try{const r=await fetch(u);const x=await r.text();o.push(l+":OK "+r.status+" "+x.slice(0,60));}catch(e){o.push(l+":ERR "+e.name+" "+e.message);}}
+(async()=>{await t("https://httpbin.org/get","HB");await t("https://apim.prd.natlot.be/api/v1/draw-games/statistics?game-names=Lotto","API");document.getElementById("out").innerText=o.join(" || ");})();
+</script></body></html>
