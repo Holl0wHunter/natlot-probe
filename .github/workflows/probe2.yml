@@ -1,0 +1,20 @@
+name: probe2
+on:
+  workflow_dispatch:
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash probe2.sh
+  w:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: bash probe2.sh
+  m:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash probe2.sh
