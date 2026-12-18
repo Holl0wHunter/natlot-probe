@@ -1,0 +1,9 @@
+name: mail
+on:
+  workflow_dispatch:
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 mailtest.py flame-garden-deer@agentplane.net
